@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayo Bergerak Berpindah Tempat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Tata letak: satu panggung, enam slide, navigasi bawah. Warna cerah, satu tema. */
+:root{
+  --ink:#2B2D6E; --sky:#38B6FF; --sun:#FFC93C; --coral:#FF5C7A; --leaf:#2FCB7C; --grape:#8B5CF6; --card:#FFFFFF;
+  --font-display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --font-body:"Nunito","Trebuchet MS",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--font-body);font-size:19px;line-height:1.5;color:var(--ink);background:linear-gradient(#7FD3FF 0%,#C9ECFF 55%,#E9F8FF 100%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+.app{max-width:980px;margin:0 auto;padding:14px 16px 96px;display:flex;flex-direction:column;gap:14px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:1 0 auto;display:flex;align-items:center;gap:8px;background:#fff;border:3px solid transparent;border-radius:999px;padding:6px 14px 6px 8px;font-weight:800;font-size:16px;box-shadow:0 3px 0 rgba(43,45,110,.15)}
+.step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);font-family:var(--font-display);font-size:18px}
+.step[aria-current="step"]{border-color:var(--ink);background:var(--sun)}
+.step[aria-current="step"] b{background:#fff}
+.step.done b{background:var(--leaf);color:#fff}
+</style>
+<nav class="steps" id="steps" aria-label="Langkah belajar"></nav>
+
+<main id="stage">
+
+<!-- 1. PEMBUKA -->
+<style>
+.hero{position:relative;overflow:hidden;background:var(--card);border-radius:32px;padding:26px 22px 0;box-shadow:0 8px 0 rgba(43,45,110,.18);display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:end}
+.hero h1{font-size:clamp(34px,6.4vw,58px);color:var(--coral)}
+.hero h1 span{color:var(--sky)}
+.tag{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tag span{background:var(--sun);border-radius:999px;padding:4px 14px;font-weight:800;font-size:16px}
+.tag span:nth-child(2){background:#C9F5DD}.tag span:nth-child(3){background:#E4D8FF}
+.hero label{font-weight:800;display:block;margin:8px 0 6px}
+.hero input{width:100%;max-width:340px;font:inherit;font-weight:700;padding:12px 16px;border:4px solid var(--sky);border-radius:18px;color:var(--ink)}
+.hero-art{position:relative;min-height:250px;display:flex;justify-content:center;align-items:flex-end}
+.hero-art .kid-wrap{width:190px;margin-bottom:22px;position:relative;z-index:2}
+.sun{position:absolute;top:0;right:6px;width:76px;height:76px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 12px rgba(255,201,60,.35);animation:spin 8s linear infinite}
+.cloud{position:absolute;width:90px;height:30px;background:#E8F6FF;border-radius:30px;animation:drift 9s ease-in-out infinite alternate}
+.cloud::before{content:"";position:absolute;left:14px;top:-16px;width:40px;height:40px;border-radius:50%;background:inherit}
+.cloud.c1{top:34px;left:0}.cloud.c2{top:100px;right:0;transform:scale(.7);animation-delay:-4s}
+.ground{position:absolute;left:-30px;right:-30px;bottom:0;height:34px;background:var(--leaf);border-radius:50% 50% 0 0/100% 100% 0 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{translate:0 0}to{translate:26px 0}}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero-art{min-height:210px}}
+</style>
+<section class="slide" data-title="Mulai" id="s0">
+  <div class="hero">
+    <div style="padding-bottom:24px">
+      <div class="tag"><span>PJOK</span><span>Kelas 2 SD</span><span>Gerak Berpindah Tempat</span></div>
+      <h1>Ayo Bergerak <span>Berpindah Tempat!</span></h1>
+      <p>Hari ini kita belajar berjalan, berlari, melompat, dan berjingkat. Siap?</p>
+      <label for="nama">Siapa namamu?</label>
+      <input id="nama" type="text" maxlength="20" placeholder="Tulis namamu di sini" autocomplete="off">
+      <p style="margin:14px 0 0"><button class="btn big" data-go="1">Mulai Belajar</button></p>
+    </div>
+    <div class="hero-art">
+      <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="kid-wrap" data-kid="run"></div>
+      <div class="ground"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. TUJUAN -->
+<style>
+.panel{background:var(--card);border-radius:32px;padding:24px 22px;box-shadow:0 8px 0 rgba(43,45,110,.18)}
+.panel>h2{font-size:clamp(28px,5vw,40px);margin-bottom:6px}
+.goal{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:10px}
+.bubble{position:relative;background:#FFF3C4;border:4px solid var(--sun);border-radius:26px;padding:16px 20px;font-weight:800;font-size:clamp(21px,3.6vw,28px);line-height:1.3}
+.bubble::before{content:"";position:absolute;left:-18px;top:44px;border:12px solid transparent;border-right:16px solid var(--sun)}
+.can{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.can li{display:flex;gap:10px;align-items:center;background:#EAF8FF;border-radius:20px;padding:12px 14px;font-weight:800}
+.can i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;color:#fff;font-style:normal;font-family:var(--font-display);font-size:20px}
+@media (max-width:560px){.goal{grid-template-columns:1fr}.goal .kid-wrap{width:110px;margin:0 auto}.bubble::before{display:none}}
+</style>
+<section class="slide" data-title="Tujuan" id="s1" hidden>
+  <div class="panel">
+    <h2>Tujuan Belajar Kita</h2>
+    <div class="goal">
+      <div class="kid-wrap" data-kid="jump"></div>
+      <div class="bubble">Aku bisa mempraktikkan gerak berpindah tempat!</div>
+    </div>
+    <ul class="can">
+      <li><i>1</i>Aku tahu arti berpindah tempat</li>
+      <li><i>2</i>Aku bisa berjalan dan berlari</li>
+      <li><i>3</i>Aku bisa melompat dan berjingkat</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. MATERI -->
+<style>
+.defn{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin:8px 0 18px}
+.defn p{font-weight:800;font-size:clamp(20px,3.2vw,25px);margin:0;background:#EAF8FF;border-radius:22px;padding:16px 18px}
+.defn mark{background:var(--sun);border-radius:8px;padding:0 6px;color:var(--ink)}
+.ab{position:relative;height:130px;background:#C9F5DD;border-radius:22px;overflow:hidden}
+.ab .pt{position:absolute;bottom:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;color:#fff;font-size:22px;z-index:1}
+.ab .pa{left:12px;background:var(--coral)}.ab .pb{right:12px;background:var(--grape)}
+.ab .path{position:absolute;left:44px;right:44px;bottom:34px;border-top:5px dashed rgba(43,45,110,.35)}
+.ab .mv{position:absolute;bottom:8px;width:70px;animation:ab 4s ease-in-out infinite alternate}
+@keyframes ab{from{left:6%}to{left:calc(94% - 70px)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.mcard{border-radius:26px;padding:12px 14px 16px;text-align:center;border:4px solid var(--ink)}
+.mcard:nth-child(1){background:#C9F5DD}.mcard:nth-child(2){background:#FFD6DE}.mcard:nth-child(3){background:#FFF0B8}.mcard:nth-child(4){background:#E4D8FF}
+.mcard .kid-wrap{width:96px;margin:0 auto 4px}
+.mcard h3{font-size:26px}
+.mcard p{margin:4px 0 0;font-size:17px;font-weight:700}
+.note{margin-top:16px;background:#FFF3C4;border-left:10px solid var(--sun);border-radius:18px;padding:12px 16px;font-weight:700}
+@media (max-width:640px){.defn{grid-template-columns:1fr}}
+</style>
+<section class="slide" data-title="Belajar" id="s2" hidden>
+  <div class="panel">
+    <h2>Apa itu Gerak Berpindah Tempat?</h2>
+    <div class="defn">
+      <p>Gerak berpindah tempat membuat <mark>badan kita pindah</mark> dari satu tempat ke tempat lain.</p>
+      <div class="ab" aria-label="Anak berpindah dari titik A ke titik B"><span class="pt pa">A</span><span class="pt pb">B</span><div class="path"></div><div class="mv" data-kid="walk"></div></div>
+    </div>
+    <div class="cards">
+      <article class="mcard"><div class="kid-wrap" data-kid="walk"></div><h3>Berjalan</h3><p>Melangkah pelan. Kaki kiri dan kanan bergantian.</p></article>
+      <article class="mcard"><div class="kid-wrap" data-kid="run"></div><h3>Berlari</h3><p>Melangkah cepat. Lengan ikut diayun.</p></article>
+      <article class="mcard"><div class="kid-wrap" data-kid="jump"></div><h3>Melompat</h3><p>Kaki mendorong tanah, badan melayang, lalu mendarat dengan lutut ditekuk.</p></article>
+      <article class="mcard"><div class="kid-wrap" data-kid="tip"></div><h3>Berjingkat</h3><p>Berjalan di ujung jari kaki. Tumit terangkat.</p></article>
+    </div>
+    <div class="note">Ingat! Bertepuk tangan sambil berdiri itu bukan gerak berpindah tempat, karena badan kita tidak pindah.</div>
+  </div>
+</section>
+
+<!-- 4. AKTIVITAS -->
+<style>
+.act{display:grid;gap:18px}
+.race h3,.prak h3{font-size:26px;margin-bottom:8px}
+.lane{position:relative;height:150px;border-radius:24px;overflow:hidden;background:linear-gradient(#BFE9FF 0 60%,var(--leaf) 60%);border:4px solid var(--ink);--p:0}
+.lane::after{content:"";position:absolute;left:0;right:0;bottom:22px;border-top:5px dashed rgba(255,255,255,.8)}
+.lane .runner{position:absolute;bottom:12px;width:84px;left:calc((100% - 100px) * var(--p) / 100 + 6px);transition:left .8s ease-out;z-index:2}
+.lane .flag{position:absolute;right:12px;bottom:26px;font-family:var(--font-display);font-weight:800;background:var(--coral);color:#fff;padding:2px 12px;border-radius:10px;z-index:1}
+.say{min-height:46px;margin:10px 0;font-weight:800;font-size:22px;color:var(--grape)}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.mv-btn{border:4px solid var(--ink);border-radius:20px;padding:12px;font-family:var(--font-display);font-weight:800;font-size:22px;box-shadow:0 5px 0 var(--ink);transition:transform .1s}
+.mv-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.mv-btn small{display:block;font-family:var(--font-body);font-size:14px;font-weight:700}
+.mv-btn:nth-child(1){background:#C9F5DD}.mv-btn:nth-child(2){background:#FFD6DE}.mv-btn:nth-child(3){background:#FFF0B8}.mv-btn:nth-child(4){background:#E4D8FF}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.task{display:flex;flex-direction:column;gap:8px;justify-content:space-between;background:#EAF8FF;border-radius:22px;padding:14px;font-weight:800}
+.task.ok{background:#C9F5DD}
+.task button{align-self:flex-start}
+.stars{font-family:var(--font-display);font-size:24px;margin-top:8px}
+</style>
+<section class="slide" data-title="Bergerak" id="s3" hidden>
+  <div class="panel act">
+    <h2>Ayo Bergerak!</h2>
+    <div class="race">
+      <h3>1. Balapan ke Garis Finis</h3>
+      <p style="margin:0">Pilih gerakan. Lihat siapa yang sampai lebih dulu: berjalan, berlari, melompat, atau berjingkat?</p>
+      <div class="lane" id="lane"><div class="runner" id="runner"></div><div class="flag">FINIS</div></div>
+      <div class="say" id="say" aria-live="polite">Tekan tombol untuk mulai bergerak.</div>
+      <div class="moves">
+        <button class="mv-btn" data-m="walk">Berjalan<small>pelan</small></button>
+        <button class="mv-btn" data-m="run">Berlari<small>cepat</small></button>
+        <button class="mv-btn" data-m="jump">Melompat<small>hop hop</small></button>
+        <button class="mv-btn" data-m="tip">Berjingkat<small>ujung kaki</small></button>
+      </div>
+      <p style="margin:10px 0 0"><button class="btn small" id="reset">Ulangi Balapan</button></p>
+    </div>
+    <div class="prak">
+      <h3>2. Ayo Praktik di Lapangan</h3>
+      <p style="margin:0 0 10px">Cari tempat yang luas dan aman. Ikuti perintah, lalu tekan "Sudah" kalau selesai.</p>
+      <div class="tasks" id="tasks"></div>
+      <div class="stars" id="taskStars" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. KUIS -->
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#D4E6F5;border:3px solid var(--ink)}
+.dots i.cur{background:var(--sun)}.dots i.ok{background:var(--leaf)}.dots i.no{background:var(--coral)}
+.qtype{display:inline-block;background:var(--grape);color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:15px}
+.qtext{font-family:var(--font-display);font-weight:800;font-size:clamp(23px,4vw,32px);line-height:1.25;margin:12px 0 16px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:4px solid var(--sky);border-radius:22px;padding:12px 16px;font-weight:800;font-size:21px;transition:transform .1s}
+.opt:hover:not(:disabled){transform:translateY(-2px)}
+.opt b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font-family:var(--font-display)}
+.opt.right{background:#C9F5DD;border-color:var(--leaf)}.opt.right b{background:var(--leaf)}
+.opt.wrong{background:#FFE0E6;border-color:var(--coral);animation:shake .4s}.opt.wrong b{background:var(--coral)}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.tf .opt{justify-content:center;font-family:var(--font-display);font-size:28px}
+@keyframes shake{25%{translate:-8px 0}75%{translate:8px 0}}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.match .opt{font-size:18px;padding:10px 12px}
+.match .opt.sel{background:#FFF0B8;border-color:var(--sun)}
+.match .opt.done{background:#C9F5DD;border-color:var(--leaf);opacity:.85}
+.fb{position:relative;margin-top:16px;display:flex;gap:14px;align-items:center;border-radius:24px;padding:14px 16px;font-weight:800;border:4px solid}
+.fb.good{background:#E3FAEE;border-color:var(--leaf)}
+.fb.bad{background:#FFF1E0;border-color:#FF9F43}
+.fb .kid-wrap{flex:none;width:68px}
+.fb p{margin:0}
+.fb .btn{margin-left:auto;flex:none}
+.pop{position:absolute;pointer-events:none;font-size:26px;animation:pop .9s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3)}}
+.result{text-align:center}
+.result .big{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,10vw,80px);color:var(--coral);line-height:1}
+.result .kid-wrap{width:140px;margin:0 auto}
+.starrow{font-size:46px;letter-spacing:6px;margin:6px 0}
+@media (max-width:560px){.match{grid-template-columns:1fr}.fb{flex-wrap:wrap}.fb .btn{margin-left:0}}
+</style>
+<section class="slide" data-title="Kuis" id="s4" hidden>
+  <div class="panel">
+    <div class="qhead"><h2>Kuis Seru</h2><div class="dots" id="qdots" aria-hidden="true"></div></div>
+    <div id="quiz"></div>
+  </div>
+</section>
+
+<!-- 6. REFLEKSI -->
+<style>
+.reflect{display:grid;gap:18px}
+.feel{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.feel button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:4px solid var(--sky);border-radius:24px;padding:12px;font-weight:800}
+.feel button[aria-pressed="true"]{background:#FFF0B8;border-color:var(--ink)}
+.feel svg{width:64px;height:64px}
+.ticks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.ticks label{display:flex;gap:10px;align-items:center;background:#EAF8FF;border-radius:18px;padding:10px 14px;font-weight:800;cursor:pointer}
+.ticks input{width:26px;height:26px;accent-color:var(--leaf)}
+.reply{min-height:56px;background:#FFF3C4;border-radius:22px;padding:14px 18px;font-weight:800}
+.scorebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#E4D8FF;border-radius:22px;padding:12px 18px;font-weight:800}
+</style>
+<section class="slide" data-title="Refleksi" id="s5" hidden>
+  <div class="panel reflect">
+    <h2>Yuk Renungkan!</h2>
+    <div class="scorebar" id="scorebar">Kamu belum mengerjakan kuis. Coba kuisnya dulu, ya!</div>
+    <div>
+      <h3 style="margin-bottom:8px">Bagaimana perasaanmu hari ini?</h3>
+      <div class="feel" id="feel">
+        <button data-f="a" aria-pressed="false"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#FFC93C" stroke="#2B2D6E" stroke-width="3"/><circle cx="22" cy="26" r="4" fill="#2B2D6E"/><circle cx="42" cy="26" r="4" fill="#2B2D6E"/><path d="M16 38Q32 56 48 38Z" fill="#fff" stroke="#2B2D6E" stroke-width="3" stroke-linejoin="round"/></svg>Senang sekali</button>
+        <button data-f="b" aria-pressed="false"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#9BE7B8" stroke="#2B2D6E" stroke-width="3"/><circle cx="22" cy="26" r="4" fill="#2B2D6E"/><circle cx="42" cy="26" r="4" fill="#2B2D6E"/><path d="M20 42Q32 50 44 42" fill="none" stroke="#2B2D6E" stroke-width="3" stroke-linecap="round"/></svg>Cukup paham</button>
+        <button data-f="c" aria-pressed="false"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#FFD6A5" stroke="#2B2D6E" stroke-width="3"/><circle cx="22" cy="26" r="4" fill="#2B2D6E"/><circle cx="42" cy="26" r="4" fill="#2B2D6E"/><path d="M22 44H42" stroke="#2B2D6E" stroke-width="3" stroke-linecap="round"/></svg>Masih perlu belajar</button>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Aku sudah bisa:</h3>
+      <ul class="ticks">
+        <li><label><input type="checkbox" class="chk">Berjalan</label></li>
+        <li><label><input type="checkbox" class="chk">Berlari</label></li>
+        <li><label><input type="checkbox" class="chk">Melompat</label></li>
+        <li><label><input type="checkbox" class="chk">Berjingkat</label></li>
+      </ul>
+    </div>
+    <div class="reply" id="reply" aria-live="polite">Pilih perasaanmu, lalu centang gerakan yang sudah kamu bisa.</div>
+    <p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn small" id="again">Ulangi Kuis</button><button class="btn small alt" data-go="0">Kembali ke Awal</button></p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<style>
+.btn{background:var(--coral);color:#fff;border:4px solid var(--ink);border-radius:999px;padding:10px 24px;font-family:var(--font-display);font-weight:800;font-size:22px;box-shadow:0 5px 0 var(--ink);transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.big{font-size:28px;padding:12px 32px;animation:wiggle 2.4s ease-in-out infinite}
+.btn.small{font-size:19px;padding:6px 18px}
+.btn.alt{background:var(--sky)}
+.btn:disabled{opacity:.5}
+@keyframes wiggle{0%,86%,100%{rotate:0deg}90%{rotate:-3deg}95%{rotate:3deg}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:4px solid var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar .btn:disabled{visibility:hidden}
+.bar span{font-weight:800}
+.kid{width:100%;height:auto;overflow:visible;display:block}
+.kid .armL{transform-origin:44px 60px}.kid .armR{transform-origin:76px 60px}
+.kid .legL{transform-origin:52px 98px}.kid .legR{transform-origin:68px 98px}
+.kid .body{transform-origin:60px 148px}
+@keyframes swing{from{transform:rotate(calc(var(--a,30deg) * -1))}to{transform:rotate(var(--a,30deg))}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-34px)}}
+.kid.idle .body{animation:bob 1.6s ease-in-out infinite}
+.kid.walk .legL,.kid.walk .armR{--a:22deg;animation:swing .7s ease-in-out infinite alternate}
+.kid.walk .legR,.kid.walk .armL{--a:22deg;animation:swing .7s ease-in-out infinite alternate-reverse}
+.kid.run .legL,.kid.run .armR{--a:50deg;animation:swing .32s ease-in-out infinite alternate}
+.kid.run .legR,.kid.run .armL{--a:50deg;animation:swing .32s ease-in-out infinite alternate-reverse}
+.kid.run .body{animation:bob .32s ease-in-out infinite}
+.kid.jump .body{animation:hop .8s ease-in-out infinite}
+.kid.jump .armL{transform:rotate(150deg)}.kid.jump .armR{transform:rotate(-150deg)}
+.kid.jump .legL{transform:rotate(8deg)}.kid.jump .legR{transform:rotate(-8deg)}
+.kid.tip .body{animation:bob .6s ease-in-out infinite}
+.kid.tip .legL,.kid.tip .armR{--a:10deg;animation:swing .6s ease-in-out infinite alternate}
+.kid.tip .legR,.kid.tip .armL{--a:10deg;animation:swing .6s ease-in-out infinite alternate-reverse}
+.kid.tip .armL{transform-origin:44px 60px}
+.kid.cheer .armL{transform:rotate(150deg)}.kid.cheer .armR{transform:rotate(-150deg)}
+.kid.cheer .body{animation:hop .8s ease-in-out infinite}
+</style>
+
+<div class="bar">
+  <button class="btn small alt" id="prev">Kembali</button>
+  <span id="pos" aria-live="polite"></span>
+  <button class="btn small" id="next">Lanjut</button>
+</div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- Tokoh kartun anak (gambar asli, bukan tokoh berhak cipta) ---------- */
+function kid(pose){
+  var sk="#FFC999";
+  return '<svg class="kid '+pose+'" viewBox="0 0 120 160" aria-hidden="true">'+
+  '<ellipse cx="60" cy="149" rx="28" ry="5" fill="rgba(43,45,110,.15)"/>'+
+  '<g class="body">'+
+  '<g class="armL"><line x1="44" y1="60" x2="35" y2="92" stroke="'+sk+'" stroke-width="9" stroke-linecap="round"/></g>'+
+  '<g class="armR"><line x1="76" y1="60" x2="85" y2="92" stroke="'+sk+'" stroke-width="9" stroke-linecap="round"/></g>'+
+  '<g class="legL"><line x1="52" y1="98" x2="50" y2="136" stroke="'+sk+'" stroke-width="10" stroke-linecap="round"/><ellipse cx="46" cy="142" rx="12" ry="6" fill="#38B6FF"/></g>'+
+  '<g class="legR"><line x1="68" y1="98" x2="70" y2="136" stroke="'+sk+'" stroke-width="10" stroke-linecap="round"/><ellipse cx="74" cy="142" rx="12" ry="6" fill="#38B6FF"/></g>'+
+  '<rect x="42" y="54" width="36" height="46" rx="14" fill="#FF5C7A"/>'+
+  '<rect x="43" y="92" width="34" height="15" rx="6" fill="#2B2D6E"/>'+
+  '<circle cx="60" cy="32" r="22" fill="'+sk+'"/>'+
+  '<path d="M37 30Q38 6 60 8Q82 6 83 30Q72 17 60 19Q48 17 37 30Z" fill="#4A2C17"/>'+
+  '<circle cx="52" cy="34" r="2.8" fill="#2B2D6E"/><circle cx="68" cy="34" r="2.8" fill="#2B2D6E"/>'+
+  '<ellipse cx="47" cy="42" rx="4" ry="2.6" fill="#FF8FA3" opacity=".7"/><ellipse cx="73" cy="42" rx="4" ry="2.6" fill="#FF8FA3" opacity=".7"/>'+
+  '<path d="M52 42Q60 51 68 42" fill="none" stroke="#2B2D6E" stroke-width="3" stroke-linecap="round"/>'+
+  '</g></svg>';
+}
+$$('[data-kid]').forEach(function(el){el.innerHTML=kid(el.getAttribute('data-kid'))});
+
+/* ---------- Navigasi slide ---------- */
+var slides=$$('.slide'), cur=0, maxSeen=0, nama='';
+var stepsEl=$('#steps');
+slides.forEach(function(s,i){
+  var b=document.createElement('button');
+  b.className='step'; b.type='button';
+  b.innerHTML='<b>'+(i+1)+'</b>'+s.getAttribute('data-title');
+  b.addEventListener('click',function(){show(i)});
+  stepsEl.appendChild(b);
+});
+function show(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  maxSeen=Math.max(maxSeen,cur);
+  slides.forEach(function(s,k){s.hidden=(k!==cur)});
+  $$('.step').forEach(function(b,k){
+    if(k===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    b.classList.toggle('done',k<maxSeen&&k!==cur);
+  });
+  var cb=$$('.step')[cur]; if(cb&&cb.scrollIntoView)cb.scrollIntoView({inline:'center',block:'nearest'});
+  $('#prev').disabled=cur===0;
+  $('#next').disabled=cur===slides.length-1;
+  $('#pos').textContent='Slide '+(cur+1)+' dari '+slides.length;
+  if(cur===5)updateScore();
+  window.scrollTo(0,0);
+}
+$('#prev').addEventListener('click',function(){show(cur-1)});
+$('#next').addEventListener('click',function(){show(cur+1)});
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(+b.getAttribute('data-go'))})});
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight')show(cur+1);
+  if(e.key==='ArrowLeft')show(cur-1);
+});
+$('#nama').addEventListener('input',function(e){nama=e.target.value.trim()});
+function who(){return nama||'teman'}
+
+/* ---------- Taburan bintang ---------- */
+function burst(host){
+  for(var i=0;i<8;i++){
+    var s=document.createElement('span');
+    s.className='pop'; s.textContent='⭐';
+    var a=i/8*Math.PI*2, d=50+Math.random()*40;
+    s.style.left='50%'; s.style.top='50%';
+    s.style.setProperty('--x',Math.cos(a)*d+'px'); s.style.setProperty('--y',Math.sin(a)*d+'px');
+    host.appendChild(s);
+    setTimeout(function(n){return function(){n.remove()}}(s),950);
+  }
+}
+
+/* ---------- Aktivitas 1: balapan ---------- */
+var moves={
+  walk:{d:10,t:'Aku berjalan. Langkahku pelan-pelan.'},
+  run:{d:24,t:'Aku berlari. Wussss, cepat sekali!'},
+  jump:{d:12,t:'Aku melompat. Hop! Hop!'},
+  tip:{d:8,t:'Aku berjingkat di ujung kaki. Sst, pelan-pelan.'}
+};
+var runner=$('#runner'), lane=$('#lane'), say=$('#say'), p=0, busy=false, timer;
+runner.innerHTML=kid('idle');
+function setPose(c){runner.firstChild.setAttribute('class','kid '+c)}
+$$('.mv-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    if(p>=100)return;
+    var m=moves[b.getAttribute('data-m')];
+    p=Math.min(100,p+m.d);
+    lane.style.setProperty('--p',p);
+    setPose(b.getAttribute('data-m'));
+    say.textContent=m.t;
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      if(p>=100){
+        setPose('cheer');
+        say.textContent='Hore, '+who()+'! Kamu sampai di garis finis!';
+        burst(lane.parentNode);
+      }else setPose('idle');
+    },900);
+  });
+});
+$('#reset').addEventListener('click',function(){
+  p=0; lane.style.setProperty('--p',0); setPose('idle');
+  say.textContent='Tekan tombol untuk mulai bergerak.';
+});
+
+/* ---------- Aktivitas 2: praktik ---------- */
+var tugas=['Berjalan 10 langkah ke depan.','Berlari pelan ke garis lalu kembali.','Melompat 5 kali dengan dua kaki.','Berjingkat 8 langkah tanpa suara.'];
+var doneT=0, tasksEl=$('#tasks');
+tugas.forEach(function(t,i){
+  var d=document.createElement('div'); d.className='task';
+  d.innerHTML='<span>'+(i+1)+'. '+t+'</span>';
+  var b=document.createElement('button'); b.className='btn small'; b.type='button'; b.textContent='Sudah';
+  b.addEventListener('click',function(){
+    d.classList.add('ok'); b.disabled=true; b.textContent='Hebat!';
+    doneT++; renderStars();
+  });
+  d.appendChild(b); tasksEl.appendChild(d);
+});
+function renderStars(){
+  var s='';
+  for(var i=0;i<tugas.length;i++)s+=i<doneT?'★':'☆';
+  $('#taskStars').textContent=s+'  '+(doneT===tugas.length?'Semua selesai. Kamu juara, '+who()+'!':doneT+' dari '+tugas.length+' tugas');
+}
+renderStars();
+
+/* ---------- Kuis ---------- */
+var Q=[
+ {t:'mc',q:'Gerak berpindah tempat artinya...',o:['Badan tetap di satu tempat','Badan pindah dari satu tempat ke tempat lain','Badan tidur di kasur'],a:1,
+  e:'Gerak berpindah tempat membuat badan kita pindah dari satu tempat ke tempat lain, seperti berjalan dari kelas ke lapangan.'},
+ {t:'mc',q:'Mana yang termasuk gerak berpindah tempat?',o:['Berdiri sambil bertepuk tangan','Duduk sambil menyanyi','Berlari ke tiang bendera'],a:2,
+  e:'Berlari ke tiang bendera membuat badan kita pindah tempat. Berdiri dan duduk membuat badan tetap di tempat.'},
+ {t:'tf',q:'Berlari lebih cepat daripada berjalan.',a:true,
+  e:'Berlari memang lebih cepat. Langkah kaki saat berlari lebih cepat daripada saat berjalan.'},
+ {t:'tf',q:'Berjalan tidak termasuk gerak berpindah tempat.',a:false,
+  e:'Berjalan termasuk gerak berpindah tempat, karena badan kita pindah dari satu tempat ke tempat lain.'},
+ {t:'mc',q:'Sebelum bergerak dan bermain, kita harus...',o:['Pemanasan dulu','Langsung tidur','Makan banyak sekali'],a:0,
+  e:'Pemanasan membuat otot kita siap bergerak, jadi badan lebih aman dan tidak mudah sakit.'},
+ {t:'mt',q:'Cocokkan nama gerakan dengan cirinya!',
+  p:[['Berjalan','Melangkah pelan, kaki kiri dan kanan bergantian'],['Berlari','Melangkah cepat dan lengan diayun'],['Melompat','Kaki mendorong tanah, badan melayang, lalu mendarat'],['Berjingkat','Berjalan di ujung jari kaki, tumit terangkat']]}
+];
+var PUJI=['Hebat sekali, %n! Jawabanmu benar.','Yeay, tepat sekali! Satu bintang untuk %n.','Keren, %n! Kamu sudah paham.','Pintar! Terus semangat, %n!','Mantap, %n! Benar sekali.'];
+var SEMANGAT=['Tidak apa-apa, %n. Kesalahan membuat kita belajar.','Jangan sedih, %n. Ayo coba lagi di soal berikutnya!','Kamu pasti bisa, %n. Terus berlatih ya!'];
+var qi=0, score=0, hasil=[], quizEl=$('#quiz'), dotsEl=$('#qdots');
+function nm(s){return s.replace(/%n/g,who())}
+function pick(a,i){return a[i%a.length]}
+function dots(){
+  dotsEl.innerHTML='';
+  Q.forEach(function(_,i){
+    var d=document.createElement('i');
+    d.className=hasil[i]===true?'ok':hasil[i]===false?'no':(i===qi?'cur':'');
+    dotsEl.appendChild(d);
+  });
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function feedback(ok,text,host,last){
+  var f=document.createElement('div');
+  f.className='fb '+(ok?'good':'bad');
+  f.setAttribute('role','status');
+  f.innerHTML='<div class="kid-wrap">'+kid(ok?'cheer':'idle')+'</div><p>'+text+'</p>';
+  var b=document.createElement('button'); b.className='btn small'; b.type='button';
+  b.textContent=last?'Lihat Nilai':'Soal Berikutnya';
+  b.addEventListener('click',function(){qi++;render()});
+  f.appendChild(b); host.appendChild(f);
+  if(ok)burst(f);
+  b.focus({preventScroll:false});
+}
+function record(ok){hasil[qi]=ok;if(ok)score++;dots()}
+function render(){
+  dots();
+  quizEl.innerHTML='';
+  if(qi>=Q.length)return showResult();
+  var q=Q[qi], last=qi===Q.length-1;
+  var tag={mc:'Pilihan Ganda',tf:'Benar atau Salah',mt:'Mencocokkan'}[q.t];
+  var h=document.createElement('div');
+  h.innerHTML='<span class="qtype">Soal '+(qi+1)+' dari '+Q.length+' &middot; '+tag+'</span><div class="qtext">'+q.q+'</div>';
+  quizEl.appendChild(h);
+  var box=document.createElement('div');
+  quizEl.appendChild(box);
+  if(q.t==='mc'||q.t==='tf'){
+    box.className='opts'+(q.t==='tf'?' tf':'');
+    var labels=q.t==='tf'?['Benar','Salah']:q.o;
+    var correct=q.t==='tf'?(q.a?0:1):q.a;
+    var btns=[];
+    labels.forEach(function(l,i){
+      var b=document.createElement('button'); b.type='button'; b.className='opt';
+      b.innerHTML=(q.t==='mc'?'<b>'+'ABC'[i]+'</b>':'')+'<span>'+l+'</span>';
+      b.addEventListener('click',function(){
+        btns.forEach(function(x){x.disabled=true});
+        var ok=i===correct;
+        btns[correct].classList.add('right');
+        if(!ok)b.classList.add('wrong');
+        record(ok);
+        feedback(ok, ok?nm(pick(PUJI,qi))+' '+q.e:q.e+' '+nm(pick(SEMANGAT,qi)), quizEl, last);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+  }else{
+    box.className='match';
+    var left=q.p.map(function(x,i){return {t:x[0],i:i}});
+    var right=shuffle(q.p.map(function(x,i){return {t:x[1],i:i}}));
+    var selL=null, mistakes=0, matched=0, finished=false;
+    var lcol=document.createElement('div'), rcol=document.createElement('div');
+    lcol.className='opts'; rcol.className='opts';
+    var lb=[], rb=[];
+    left.forEach(function(x){
+      var b=document.createElement('button'); b.type='button'; b.className='opt'; b.innerHTML='<span>'+x.t+'</span>';
+      b.addEventListener('click',function(){
+        if(b.classList.contains('done'))return;
+        lb.forEach(function(y){y.classList.remove('sel')});
+        b.classList.add('sel'); selL=x.i; hint.textContent='Sekarang pilih ciri yang cocok.';
+      });
+      lb.push(b); lcol.appendChild(b);
+    });
+    right.forEach(function(x){
+      var b=document.createElement('button'); b.type='button'; b.className='opt'; b.innerHTML='<span>'+x.t+'</span>';
+      b.addEventListener('click',function(){
+        if(selL===null){hint.textContent='Pilih nama gerakan dulu di sebelah kiri.';return}
+        if(b.classList.contains('done'))return;
+        if(selL===x.i){
+          b.classList.add('done'); lb[selL].classList.add('done'); lb[selL].classList.remove('sel');
+          selL=null; matched++; hint.textContent='Cocok! Lanjutkan.';
+          if(matched===q.p.length&&!finished){
+            finished=true;
+            var ok=mistakes===0;
+            record(ok);
+            feedback(ok, ok?nm(pick(PUJI,qi))+' Semua pasangan benar.':'Semua pasangan sudah benar. Tadi ada '+mistakes+' kali salah pilih. '+nm(pick(SEMANGAT,qi)), quizEl, last);
+          }
+        }else{
+          mistakes++; b.classList.add('wrong'); setTimeout(function(){b.classList.remove('wrong')},450);
+          hint.textContent='Belum cocok. Ciri itu milik gerakan "'+q.p[x.i][0]+'". Coba lagi, kamu pasti bisa!';
+        }
+      });
+      rb.push(b); rcol.appendChild(b);
+    });
+    box.appendChild(lcol); box.appendChild(rcol);
+    var hint=document.createElement('p');
+    hint.style.cssText='font-weight:800;margin:12px 0 0;color:var(--grape)';
+    hint.setAttribute('aria-live','polite');
+    hint.textContent='Pilih nama gerakan, lalu pilih cirinya.';
+    quizEl.appendChild(hint);
+  }
+}
+function showResult(){
+  var n=Q.length, stars='';
+  for(var i=0;i<n;i++)stars+=i<score?'★':'☆';
+  var msg=score===n?'Luar biasa! Semua benar. Kamu juara gerak berpindah tempat!':score>=4?'Bagus sekali! Kamu sudah paham gerak berpindah tempat.':'Kamu sudah berusaha. Ayo ulangi kuis dan baca materinya lagi!';
+  quizEl.innerHTML='<div class="result"><div class="kid-wrap">'+kid(score>=4?'cheer':'idle')+'</div>'+
+    '<div class="big">'+score+' / '+n+'</div><div class="starrow" aria-hidden="true">'+stars+'</div>'+
+    '<p style="font-weight:800;font-size:22px;margin:0 0 14px">'+msg+' (%n)</p>'+
+    '<p style="margin:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="toRef">Ke Refleksi</button><button class="btn alt" id="retry">Ulangi Kuis</button></p></div>';
+  quizEl.innerHTML=quizEl.innerHTML.replace('(%n)',who());
+  $('#toRef').addEventListener('click',function(){show(5)});
+  $('#retry').addEventListener('click',restart);
+  burst($('.result .kid-wrap'));
+}
+function restart(){qi=0;score=0;hasil=[];show(4);render()}
+$('#again').addEventListener('click',restart);
+render();
+
+/* ---------- Refleksi ---------- */
+var feelMsg={
+  a:'Senang sekali! Terus bergerak setiap hari ya, supaya badan sehat dan kuat.',
+  b:'Bagus! Kalau masih ragu, ulangi aktivitas di lapangan bersama temanmu.',
+  c:'Tidak apa-apa. Belajar itu pelan-pelan. Coba lagi balapan dan praktiknya, nanti kamu bisa!'
+};
+var feelSel=null;
+function updateScore(){
+  var el=$('#scorebar');
+  el.textContent=hasil.length===Q.length?'Nilai kuismu: '+score+' dari '+Q.length+'. Terima kasih sudah belajar, '+who()+'!':'Kamu belum menyelesaikan kuis. Coba kuisnya dulu, ya!';
+}
+function updateReply(){
+  var c=$$('.chk').filter(function(x){return x.checked}).length;
+  var t=feelSel?feelMsg[feelSel]:'';
+  if(c>0)t+=(t?' ':'')+'Kamu sudah bisa '+c+' dari 4 gerakan.'+(c===4?' Hebat, semua sudah bisa!':'');
+  $('#reply').textContent=t||'Pilih perasaanmu, lalu centang gerakan yang sudah kamu bisa.';
+}
+$$('#feel button').forEach(function(b){
+  b.addEventListener('click',function(){
+    $$('#feel button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true'); feelSel=b.getAttribute('data-f'); updateReply();
+  });
+});
+$$('.chk').forEach(function(c){c.addEventListener('change',updateReply)});
+
+show(0);
+})();
+</script>
+</body>
+</html>
